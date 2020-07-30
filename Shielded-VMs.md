@@ -27,3 +27,28 @@ Install-WindowsFeature HostGuardianServiceRole -Restart
 Install-HgsServer -HgsDomainName 'savtechhgs.net' -SafeModeAdministratorPassword $adminPassword -Restart
 ```
 
+**Shielding Data** is created and owned by tenant VM owners and contains secrets needed to create shielded VMs that must be protected from the fabric admin.
+
+Further reading:
+- [Intro to shielded VMs](https://youtu.be/Vp5E1-4Ks8E)
+- [Create a shielded VM using Powershell](https://docs.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-create-a-shielded-vm-using-powershell)
+- [Linux Shielded VM How To](https://github.com/Microsoft/lsvmtools/blob/master/doc/LSVM_How_To.pdf)
+- [Shielded VM Demonstration and Quick Setup](https://youtu.be/DQI3PX0PEAc)
+- [Guarded Fabric Deployment Guide for Windows Server 2016](https://gallery.technet.microsoft.com/Shielded-VMs-and-Guarded-98d2b045)
+- [Deploying Shielded VMs and a Guarded Fabric with Windows Server 2016](https://youtu.be/B2vFrdXd5jg)
+
+#### Attestation
+There are two modes of **attestation** supported by HGS: <sup>[MS Docs](https://docs.microsoft.com/en-us/windows-server/security/guarded-fabric-shielded-vm/guarded-fabric-and-shielded-vms)</sup>
+- **Hardware-trusted attestation**
+- **Remote attestation** based on asymmetric key pairs
+- **Admin-trusted attestation** was previously based on guarded host membership in a designated AD DS security group, but is deprecated beginning with Windows Server 2019.
+
+Hardware-trusted attestation mode requires: <sup>[?](https://youtu.be/B2vFrdXd5jg?t=375)</sup>
+- **Measured boot**: TPMv2 to seal software and hardware configuration details measured at boot
+- **Code integrity enforcement** to strictly define permissible software
+- **Platform Identity Verification**: Active Directory is not sufficient to identify the host. Rather, an identity key rooted in the host TPM is used for identity.
+
+Admin-trusted attestation mode: <sup>[?](https://youtu.be/B2vFrdXd5jg?t=525)</sup>
+- Host identity is verified by checking security group permission
+- **No** Measured Boot or Code Integrity Validation
+- Intended to aid transition to Hardware-trusted attestation mode for hosts produced before TPMv2

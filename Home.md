@@ -67,7 +67,7 @@ Find notes on labs [here](Labs).
 #### Skill 2.2: Maintain Active Directory
 #### Skill 2.3: Configure Active Directory in a complex enterprise
 ###  3. Create and manage Group Policy
-#### Skill 3.1: Create and manage Group Policy Objects
+#### [ Skill 3.1: Create and manage Group Policy Objects ](GPO-management)
 #### Skill 3.2: Configure Group Policy processing
 #### Skill 3.3: Configure Group Policy settings
 #### Skill 3.4: Configure Group Policy preferences

@@ -46,3 +46,15 @@ High-performance [embedded teaming][SET], reliant on [RDMA][RDMA], can only be c
 
 Bandwidth management is achieved by setting limits on the virtual network adapter, in the GUI or in [Powershell][Set-VMNetworkAdapter].
 
+PXE boot is supported in two scenarios:
+- Generation 1 VMs with a [**legacy**][legacy network adapter] virtual network adapter support PXE boot (but not [**synthetic**][synthetic network adapter]). Generation 1 VMs are limited to 2 TB in size and do not support many of the advanced features that Generation 2 VMs do. But PXE Boot remains one of the primary reasons to continue using a Generation 1 VM.
+- Generation 2 VMs with a synthetic network adapter also support PXE boot. would also support bandwidth management and VMQ.
+
+Generation 2 VMs also do not support 32-bit OSes, including:
+- Windows Server 2008, R2
+- Windows 7
+- Older Linux distros
+- FreeBSD (all)
+
+VMs cannot be upgraded from Generation 1 to Generation 2 easily, although a script named Convert-VMGeneration was once provided by Microsoft and can still be found.
+But the VM's **version**, referring to the version of Hyper-V used to create it, **can** be upgraded with **`Upgrade-VMVersion`**.
