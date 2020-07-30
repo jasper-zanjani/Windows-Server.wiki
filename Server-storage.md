@@ -1,4 +1,3 @@
-# Server storage
 [Storage Spaces]: #server-storage 'Storage Spaces&#10;disk virtualization technology that enables a server to combine the storage space from individual physical disks and allocate that space to create virtual disks of any size supported by the hardware.&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 123'
 [DCB]: #server-storage 'datacenter bridging (DCB)&#10;IEEE standards that define mechanisms for flow control and bandwidth management on a network with multiple traffic types&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 143'
 [thinly provisioned]: #server-storage 'thinly provisioned&#10;virtual disk with a maximum size larger than that of currently available storage space&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 126'

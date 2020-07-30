@@ -1,4 +1,3 @@
-# Monitoring
 **Performance Monitor** is a program that allows realtime monitoring of hundreds of different system performance statistics, called **performance counters**.
 Counters can be viewed in several ways, including line graph, histogram bar graph, and report views.
 Every counter added to a graph is associated with a computer, a **performance object** (hardware or software component to be monitored), a performance counter (statistic), and an instance.

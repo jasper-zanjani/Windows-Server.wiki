@@ -1,4 +1,3 @@
-# Hyper-V configuration
 [Hyper-V]: # 'Hyper-V&#10;Windows Server 2016 role and Type 1 Hypervisor&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 165'
 [partition]: # 'partition&#10;individual environments created by hypervisor, each of which has its own operating system installed and accesses the computer\'s hardware via the hypervisor&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 167'
 [Sconfig]: # 'Sconfig&#10;script-based configuration interface for Hyper-V Server&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 168'

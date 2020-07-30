@@ -1,4 +1,3 @@
-# GPO creation and management
 [DFS]: #31-gpo-creation-and-management 'Distributed File System (DFS)&#10;suite of client and server services that allow an organization using Microsoft Windows servers to organize many distributed SMB file shares into a distributed file system&#10;"Universal Windows Platform apps". _Wikipedia_.'
 [Group Policy container]: #31-gpo-creation-and-management 'Group Policy container&#10;One of the two components of GPOs, which defines the fundamental attributes of the GPO, each of which is assigned a unique GUID.&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 156'
 [Group Policy template]: #31-gpo-creation-and-management 'Group Policy template&#10;One of the two components of GPOs, a collection of files and folders stored in the SYSVOL shared folder on all domain controllers which contain the actual GPO settings&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 156'

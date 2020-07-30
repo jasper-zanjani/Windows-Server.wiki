@@ -1,4 +1,3 @@
-# Shielded VMs
 [Shielded VMs]: # 'Shielded Virtual Machine&#10;Windows Server 2016 Datacenter edition feature that provides VMs with protection from compromised administrators that have access to the Hyper-V host computer by encrypting the VM state and virtual disks&#10;A shielded VM is a generation 2 VM that has a virtual TPM, is encrypted using BitLocker, and can run only on healthy and approved hosts in a guarded fabric.&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 6'
 [guarded host]: # 'Guarded host&#10;Windows Server 2016 Datacenter edition Hyper-V host that can run shielded VMs only if it can prove that it is running in a known, trusted state to the HGS.'
 

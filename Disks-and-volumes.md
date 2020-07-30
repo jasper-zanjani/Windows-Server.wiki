@@ -1,4 +1,3 @@
-# Disks and volumes
 [block]: #disks-and-volumes 'allocation unit (block)&#10;smallest amount of disk space that the computer can allocate when storing a file (sometimes incorrectly called a "sector")&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 82'
 [sector]: #disks-and-volumes 'sector&#10;subdivision of a track, traditionally 512 bytes (Advanced Format disks use 4,096-byte sectors)&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 82'
 [slack space]: #disks-and-volumes 'slack space&#10;space left over when a file occupies only part of a block&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 82'

@@ -1,4 +1,3 @@
-# DSC
 IaaS management of servers is possible with **Desired State Configuration (DSC)**, a feature of Windows PowerShell where script files stored on a central server can apply specific a specific configuration to nodes.
 These scripts are **idempotent**, meaning that they can be applied repeatedly without generating errors.
 

@@ -1,4 +1,3 @@
-# Network Load Balancing
 [drain on shutdown]: #nlb 'drain on shutdown&#10;feature of Windows Server 2016 Failover Clustering which automatically live migrates all roles on a node before shutting down the system&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 374'
 
 Cluster VMs can be configured to [drain][drain on shutdown] their workloads to other nodes when being shutdown using `Suspend-ClusterNode`

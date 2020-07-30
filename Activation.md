@@ -1,4 +1,3 @@
-# Activation
 [Activation threshold]: #upgrade-and-migration 'Activation threshold&#10;Minimum of 25 workstation systems or five server systems as clients for KMS&#10;KMS hosts maintain a cache of the 50 most recent workstation requests, and KMS activations expire every 180 days (ref Activation validity interval). &#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 36'
 [Activation validity interval]: #upgrade-and-migration 'Activation validity interval&#10;180 days for KMS activations, although clients attempt to renew every 7 days&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 37'
 [Active Directory-based activation]: #upgrade-and-migration 'Active Directory-based activation&#10;Use of AD DS for communication and data storage instead of a KMS host&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 39'

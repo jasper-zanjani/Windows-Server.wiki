@@ -1,4 +1,3 @@
-# Server Core
 Installing the Windows Server 2016 Server Core foregoes the possibility of later switching back to Desktop Experience, as had been possible in previous editions. 
 Notably, WDS is incompatible with Server Core installations.
 

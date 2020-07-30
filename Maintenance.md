@@ -1,5 +1,3 @@
-# Maintenance
-
 **Windows Server Update Services (WSUS)** can be configured from the command-line with [`wsusutil.exe`](README.md#wsusutil)
 
 There are 5 basic WSUS architecture configurations

@@ -1,4 +1,3 @@
-# Images
 Many enterprises have begun virtualizing their server environments to take advantage of the many cost, reliability, and performance benefits that this change creates.
 Migrations should start with systems that are peripheral to main business interests before moving on to those that are more vital.
 A carefully documented protocol should be developed to facilitate the conversion of physical hard disks to VHDs for use in Hyper-V guests.
