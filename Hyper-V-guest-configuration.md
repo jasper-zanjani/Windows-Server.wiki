@@ -1,4 +1,3 @@
-[Dynamic memory]: #vm-configuration 'Dynamic memory&#10;Hyper-V feature that automatically allocates memory to and deallocates it from VMs as needed&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 186'
 [NUMA]: #vm-configuration 'Non-Uniform Memory Access (NUMA)&#10;system architecture used to increase memory efficiency in computers with multiple processors by dividing logical processors and memory into NUMA nodes, with each node containing one or more logical processors and the region of memory closest to them&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 189'
 [NUMA ratio]: #vm-configuration 'NUMA ratio&#10;difference between accessing local and remote memory for any processor&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 189'
 [Smart paging]: #vm-configuration 'Smart paging&#10;Hyper-V feature that enables the host server to compensate when its memory is overcommitted by using disk space for memory paging only during the boot sequence&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 192'
@@ -11,10 +10,16 @@
 
 [Set-VMMemory]: #set-vmmemory '```&#10;[PS] Set-VMMemory&#10;```&#10;Configures the memory of a virtual machine.&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 185'
 
-VMs are associated with a variety of file type including XML-format VM configuration (.vmc), virtual hard disk (.vhd and .vhdx), and saved-state (.vsv) files.
-VMs can be [created][New-VM] in Hyper-V, and a machine's RAM can even be [changed][Set-VMMemory] [dynamically][Dynamic memory].
+VMs are associated with a variety of file types:
+Extension | Description
+:---      | :---
+.vmc      | XML-format VM configuration
+.vhd, .vhdx | Virtual hard disks
+.vsv      | Saved-state files
 
-Hyper-V guests can take advantage a suite of features to enhance performance and functionality.
+VMs can be created in Hyper-V, and a machine's RAM can even be changed dynamically.
+
+Hyper-V guests can take advantage of a suite of features to enhance performance and functionality.
 - Virtualization of [NUMA][NUMA] architecture
 - [Smart paging][Smart paging] for when VMs that use dynamic memory restart and temporarily need more memory than is available on the host, for example at boot
 - [Monitoring][resource metering] resource usage, to minimize cost overruns when guests run in the cloud

@@ -33,31 +33,22 @@ A **hard fault** occurs when data is swapped between memory and disk.
 [Network Interface: Output Queue Length]: #performance-counters 'Network Interface: Output Queue Length&#10;Number of packets waiting to be transmitted by the network interface adapter&#10;2 or less is acceptable&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 437'
 [Server: Bytes Total/Sec]: #performance-counters 'Server: Bytes Total/Sec&#10;Total number of bytes sent and received by the server over all network interfaces&#10;50% of total bandwidth capacity or less is acceptable&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 437'
 
-CPU counter | Acceptable values
+Counter | Acceptable values
 --- | ---
 [Processor: % Processor Time][Processor: % Processor Time] | &lt;85%
-[Processor: Interrupts/Sec][Processor: Interrupts/Sec] | Baseline
+[Processor: Interrupts/Sec][Processor: Interrupts/Sec] | cf. baseline
 [System: Processor Queue Length][System: Processor Queue Length] | &lt;2
 [Server Work Queues: Queue Length][Server Work Queues: Queue Length] | &lt;4
-
-Memory counter | Acceptable values
---- | ---
 [Memory: Page Faults/Sec][Memory: Page Faults/Sec] | &lt;5
 [Memory: Pages/Sec][Memory: Pages/Sec] | &lt;20
 [Memory: Available MBytes][Memory: Available MBytes] | &gt;5% of physical memory
 [Memory: Committed Bytes][Memory: Committed Bytes] | &lt; physical memory
 [Memory: Pool Non-Paged Bytes][Memory: Pool Non-Paged Bytes] | Stable
-
-Disk counters | Acceptable values
---- | ---
-[PhysicalDisk: Disk Bytes/Sec][PhysicalDisk: Disk Bytes/Sec] | Baseline
-[PhysicalDisk: Avg. Disk Bytes/Transfer][PhysicalDisk: Avg. Disk Bytes/Transfer] | Baseline
+[PhysicalDisk: Disk Bytes/Sec][PhysicalDisk: Disk Bytes/Sec] | cf. baseline
+[PhysicalDisk: Avg. Disk Bytes/Transfer][PhysicalDisk: Avg. Disk Bytes/Transfer] | cf. baseline
 [PhysicalDisk: Current Disk Queue Length][PhysicalDisk: Current Disk Queue Length] | &lt;2 per spindle
 [PhysicalDisk: % Disk Time][PhysicalDisk: % Disk Time] | &lt;90%
 [LogicalDisk: % Free Space][LogicalDisk: % Free Space] | &gt;20%
-
-Network counters | Acceptable values
---- | ---
-[Network Interface: Bytes Total/Sec][Network Interface: Bytes Total/Sec] | Baseline
+[Network Interface: Bytes Total/Sec][Network Interface: Bytes Total/Sec] | cf. baseline
 [Network Interface: Output Queue Length][Network Interface: Output Queue Length] | &lt;2
 [Server: Bytes Total/Sec][Server: Bytes Total/Sec] | 50% of total bandwidth
