@@ -17,7 +17,7 @@ There are two types of query in the context of recursion:
 
 **Root hints** are preconfigured root servers that are necessary to begin the recursion process.
 The DNS Server service stores root hints in `%systemroot%\System32\dns\CACHE.DNS`.
-These can be edited through the GUI or by using the PowerShell commands `Add-`, `Import-`, `Remove-`, and `Set-DnsServerRoot Hint`. 
+These can be edited through the GUI or by using the PowerShell commands `Add-`, `Import-`, `Remove-`, and `Set-DnsServerRootHint`. 
 
 **Forwarding** of a request occurs when a petitioned DNS server is unable to resolve the query because it is both:
 - Non-authoritative for the specified zone, and
@@ -30,6 +30,7 @@ Two actions are possible when forwarding:
 A secondary zone is not to be confused with **delegation**, where a DNS server delegates authority over part of its namespace (i.e. a subdomain) to one or more other servers.
 
 Windows Server 2016 supports a DNS **GlobalNames** zone meant to supercede WINS, which served a role similar to DNS for the old NetBIOS naming standard.
+NetBIOS names use a nonhierarchical structure (i.e. are a single name and not divisible into sub-domains) based on a name up to 16 characters long (although the 16th character defines a particular service running on the host defined by the previous 15).
 An organization must share a single GlobalNames zone, which must be created in PowerShell manually.
 
 #### Resource records 
