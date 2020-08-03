@@ -22,11 +22,23 @@ As of early 2017, Nano Server only supported a few roles, including [DNS](DNS), 
 **Zones** can be considered one or more DNS domains or subdomains, associated with **zone files**, which compose the DNS database itself and contain two types of entries:
 - **Parser commands**, which provide shorthand ways to enter records: `$ORIGIN`, `$INCLUDE`, and `$TTL`
 - **Resource records** are whitespace delimited text files with columns for name, time to live, class, type, and data
-In Windows Server, zone files can be file-based or integrated with Active Directory.
 
 The copies of zone files local to individual DNS servers can be **primary** (read/write) or **secondary** (read-only).
 A primary zone is a writable copy of a DNS zone that exists on a DNS server.
-A secondary zone for a particular FQDN necessitates the presence of a primary zone for the same zone; in fact defining it via PowerShell requires specifying that zone's `MasterServers`.
+A secondary zone is a read-only replica of a primary zone and necessitates the presence of a primary zone for the same zone.
+Defining a secondary zone via PowerShell requires specifying that zone's `MasterServers`.
+
+In Windows Server, zone files can also be integrated with Active Directory, making what is called an **Active Directory Integrated Zone**.
+These allow **multi-master zones**, meaning any DC can process zone updates and the zone can be replicated to any DC in the domain or forest.
+
+An AD-integrated zone can be specified by passing the `ReplicationScope` parameter to the [`Add-DnsServerPrimaryZone`](dnsserver) cmdlet.
+
+**Stub zones** contains only name server (NS) records of another zone, but unlike a forwarder is able to update when name servers in a target zone change.
+
+**Reverse Lookup zones** are used to resolve IP addresses to FQDNs.
+Reverse lookup zones for public IP address space are often administered by ISPs, and they are useful in spam filtering to double-check the source domain name with the IP address.
+
+**GlobalNames zones** provide "single label name resolution" (as opposed to a FQDN) and are intended to replace WINS servers.
 
 #### Query traffic
 The process of resolving a query by querying other DNS servers is called **recursion**.
@@ -71,15 +83,6 @@ SRV   | Generalized service location record, used for newer protocols instead of
 TXT   | Typically holds machine-readable data
 
 #### Zones
-- **Primary zones** use **zone files** can be deployed on DCs, member servers, or even standalone computers.
-- **Active Directory Integrated Zones** store all data within AD, not zone files.
-These allow **multi-master zones**, meaning any DC can process zone updates and the zone can be replicated to any DC in the domain or forest.
-These zones can also secure dynamic updates, which can be performed by clients or DHCP.
-- **Secondary zones** are read-only replicas of primary zones and need permission to transfer zones from the primary.
-- **Stub zone** contains only name server (NS) records of another zone, but unlike a forwarder is able to update when name servers in a target zone change.
-- **Reverse Lookup zones** are used to resolve IP addresses to FQDNs.
-Reverse lookup zones for public IP address space are often administered by ISPs, and they are useful in spam filtering to double-check the source domain name with the IP address.
-- **GlobalNames zones** provide "single label name resolution" (as opposed to a FQDN) and are intended to replace WINS servers.
 
 #### Security
 - [DNSSEC](DNSSEC) offers security features using public key certificates.

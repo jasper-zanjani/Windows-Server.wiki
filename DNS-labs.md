@@ -1,26 +1,4 @@
-[Set-DnsClientServerAddress]: #set-dnsclientserveraddress '```&#10;[PS] Set-DnsClientServerAddress&#10;```&#10;Set DNS server addresses associated with the TCP/IP properties on an interface&#10;Zacker, Craig. _Installation, Storage and Compute with Windows Server 2016: Exam Ref 70-740_. 2017: 20'
-[Install-ADDSForest]: #install-addsforest '```&#10;PS> Install-ADDSForest&#10;```&#10;Installs an Active Directory forest configuration.'
-[Add-DnsServerConditionalForwarderZone]: #add-dnsserverconditionalforwarderzone '```&#10;PS> Add-DnsServerConditionalForwarderZone&#10;```&#10;Adds a conditional forwarder to a DNS server.'
-[Add-DnsServerForwarder]: #add-dnsserverforwarder '```&#10;PS> Add-DnsServerForwarder&#10;```&#10;Adds server level forwarders to a DNS server.'
-[Add-DnsServerZoneDelegation]: #add-dnsserverzonedelegation '```&#10;PS> Add-DnsServerZoneDelegation&#10;```&#10;Adds a new delegated DNS zone to an existing zone.'
-
-[msdocs:Add-DnsServerZoneDelegation]: https://docs.microsoft.com/en-us/powershell/module/dnsserver/Add-DnsServerZoneDelegation "Add-DnsServerZoneDelegation"
-[msdocs:Add-DnsServerConditionalForwarderZone]: https://docs.microsoft.com/en-us/powershell/module/dnsserver/Add-DnsServerConditionalForwarderZone "Add-DnsServerConditionalForwarderZone"
-[msdocs:Add-DnsServerForwarder]: https://docs.microsoft.com/en-us/powershell/module/dnsserver/Add-DnsServerForwarder "Add-DnsServerForwarder"
-[msdocs:Install-ADDSForest]: https://docs.microsoft.com/en-us/powershell/module/addsdeployment/Install-ADDSForest "Install-ADDSForest"
-[msdocs:Set-DnsClientServerAddress]: https://docs.microsoft.com/en-us/powershell/module/dnsclient/Set-DnsClientServerAddress "Set-DnsClientServerAddress"
-
-- ADDSForest
-[`Install`][Install-ADDSForest]<sup>[?][msdocs:Install-ADDSForest]</sup>
-- DNSClientServerAddress
-[`Set`][Set-DnsClientServerAddress]<sup>[?][msdocs:Set-DnsClientServerAddress]</sup>
-- DNSServerConditionalForwarderZone
-[`Add`][Add-DnsServerConditionalForwarderZone]<sup>[?][msdocs:Add-DnsServerConditionalForwarderZone]</sup>
-- DNSServerForwarder
-[`Add`][Add-DnsServerForwarder]<sup>[?][msdocs:Add-DnsServerForwarder]</sup>
-- Dns ServerZoneDelegation
-[`Add`][Add-DnsServerZoneDelegation]<sup>[?][msdocs:Add-DnsServerZoneDelegation]</sup>
-
+#### Configuration
 ```powershell
 # PLABSA01
 Add-WindowsFeature dns, ad-domain-services -IncludeManagementTools
@@ -43,4 +21,83 @@ Add-DnsServerPrimaryZone -ZoneFile 'apac.practicelabs.com.dns' -ZoneName 'apac.p
 
 # PLABDC01
 Add-DnsServerZoneDelegation -Name 'practicelabs.com' -ChildZoneName 'apac' -NameServer 'plabdm01.practicelabs.com' -IPAddress '192.168.0.2'
+Add-DnsServerPrimaryZone -ZoneName PLTEST.com -ReplicationScope Domain
+Add-DnsServerResourceRecordA -Name www -ZoneName pltest.com -IPv4Address 192.168.0.1
+
+# Copying PowerShell commands from a script
+Add-DnsServerClientSubnet -Name EMEA -IPv4Subnet '192.168.0.0/24'
+Add-DnsServerClientSubnet -Name APAC -IPv4Subnet '192.168.1.0/24'
+Add-DnsServerZoneScope -ZoneName "PLTEST.com" -Name "EMEAZoneScope"
+Add-DnsServerZoneScope -ZoneName "PLTEST.com" -Name "APACZoneScope"
+Add-DnsServerResourceRecord -A -Name www -ZoneName 'PLTEST.com' -IPv4Address '192.168.1.1' -ZoneScope APACZoneScope
+Add-DnsServerResourceRecord -A -Name www -ZoneName 'PLTEST.com' -IPv4Address '192.168.0.1' -ZoneScope EMEAZoneScope
+Add-DnsServerQueryResolutionPolicy -Name EMEAPolicy -Action ALLOW -ClientSubnet 'eq,EMEA' -ZoneScope 'EMEAZoneScope,1' -ZoneName 'PLTEST.com'
+Add-DnsServerQueryResolutionPolicy -Name APACPolicy -Action ALLOW -ClientSubnet 'eq,APAC' -ZoneScope 'APACZoneScope,1' -ZoneName 'PLTEST.com'
+
+# PLABWIN10
+ipconfig /flushdns
+nslookup www.pltest.com
+
+# PLABDC01
+Add-DnsServerQueryResolutionPolicy -Name Blocklist -Action IGNORE -Fqdn 'eq,*.pltest.com' -PassThru
+
+# PLABWIN10
+# Now the query does not work
+nslookup www.pltest.com
+
+# PLABDC01
+Remove-DnsServerQueryResolutionPolicy -Name Blocklist -Confirm
 ```
+#### Configuration
+Configure DNS socket pool
+```cmd
+" PLABDC01
+dnscmd /info /socketpoolsize
+dnscmd /config /socketpoolsize 3500
+net stop dns
+net start dns
+dnscmd /info /socketpoolsize
+```
+Manage DNS cache locking
+```cmd
+dnscmd /info /cachelockingpercent
+dnscmd /config /cachelockingpercent 90
+dnscmd /info /cachelockingpercent
+net stop dns
+net start dns
+dnscmd /info /cachelockingpercent
+```
+Create a GlobalNames zone
+```powershell
+Set-DnsServerGlobalNameZone -AlwaysQueryServer $true
+Add-DnsServerPrimaryZone -Name GlobalNames -ReplicationScope Forest
+dnscmd . /config /enableglobalnamessupport 1
+```
+Create a resource record in the GlobalNames zone
+```powershell
+Add-DnsServerResourceRecordA -Name PLABDC01 -ZoneName GlobalNames -IPv4Address 192.168.0.1
+```
+Enable response rate limiting
+```powershell
+Get-DNSServerResponseRateLimiting
+Set-DNSServerResponseRateLimiting -Mode Enable -Confirm
+Get-DNSServerResponseRateLimiting # confirming
+Add-DNSServerResponseRateLimitingExceptionList -Name Whitelist1 -Fqdn 'eq, *.practicelabs.com'
+Set-DNSServerResponseRateLimiting -Mode Enable -Confirm
+```
+Manage DNS logging
+```powershell
+Add-WindowsFeature dns -IncludeManagementTools -ComputerName PLABDM01
+Set-DnsServerDiagnostics -LogFilePath C:\dnslog.txt
+# Some additional settings appear necessary in order to begin logging
+```
+Enable zone transfers
+```powershell
+Set-DnsServerPrimaryZone -SecureSecondaries TransferAnyServer
+```
+Create a secondary DNS zone
+```powershell
+# PLABDM01
+Add-DnsServerSecondaryZone -ComputerNAme PLABDM01 -MasterServers 192.168.0.1 -ZoneName practicelabs.com -ZoneFile practicelabs.com.dns
+```
+Check DNS logs at text file and event viewer.
