@@ -21,3 +21,6 @@ NLB clusters have a **Cluster Operation Mode** setting specifying what kind of T
 Cluster hosts are prevented from communicating with each other in this mode.
 In this case, a **second network adapter** must be installed in order to facilitate normal communication between NLB cluster hosts.
 - **Multicast**: NLB adds a multicast MAC address to the network interface on each host that does not replace the original.
+
+### Resources
+- PowerShell cmdlets in [**networkloadbalancingclusters**](networkloadbalancingcluster) module.
