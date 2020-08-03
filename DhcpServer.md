@@ -1,5 +1,3 @@
-### PowerShell
-
 Cmdlet | Description
 :--- | :--- 
 [Backup-DhcpServer](https://docs.microsoft.com/en-us/powershell/module/DhcpServer/Backup-DhcpServer ) | Backs up the DHCP database of DHCP server service.

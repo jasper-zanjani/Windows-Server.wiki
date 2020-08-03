@@ -1,9 +1,5 @@
 [DFS]: #31-gpo-creation-and-management 'Distributed File System (DFS)&#10;suite of client and server services that allow an organization using Microsoft Windows servers to organize many distributed SMB file shares into a distributed file system&#10;"Universal Windows Platform apps". _Wikipedia_.'
-[Group Policy container]: #31-gpo-creation-and-management 'Group Policy container&#10;One of the two components of GPOs, which defines the fundamental attributes of the GPO, each of which is assigned a unique GUID.&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 156'
-[Group Policy template]: #31-gpo-creation-and-management 'Group Policy template&#10;One of the two components of GPOs, a collection of files and folders stored in the SYSVOL shared folder on all domain controllers which contain the actual GPO settings&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 156'
 [scoping]: # 'scoping&#10;Process of determining which computers and users are impacted by the settings in a GPO&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 161'
-
-[dcgpofix]: README.md#dcgpofix '```&#10;>dcgpofix&#10;```&#10;Reset default GPOs&#10;Warren, Andrew. _Exam Ref 70-742: Identity with Windows Server 2016_. 2017.: 174'
 
 **Group Policy Objects (GPO)** facilitate the uniform administration of large numbers of users and computers.
 GPOs can be **local** or **domain-based**.
@@ -13,10 +9,10 @@ Local GPOs come in several varieties, applied in the following order (last takes
 - **Administrators and Non-Administrators Local Group Policy** applied to users based on their membership in local **Administrators** group.
 - **User-specific Local Group Policy**:
 
-Domain-based GPOs consist of two components a [**container**][Group Policy container] and a .
+Domain-based GPOs consist of two components a [**container**][Group Policy container] and a [**template**][Group Policy template].
 These are stored in different locations and replicated by different means.
-- [**Containers**][Group Policy container] are stored in the AD DS database and replicated to other domain controllers using intrasite or intersite AD DS replication schedule.
-- [**Templates**][Group Policy template] are stored in `SYSVOL` (`%SystemRoot%\SYSVOL\Domain\Poligicies\{GUID}`).
+- Containers define the fundamental attributes of a GPO, each of which is assigned a GUID, and are stored in the AD DS database and replicated to other domain controllers using intrasite or intersite AD DS replication schedule.
+- Templates, a collection of files and folders that define the actual GPO settings, are stored in the `SYSVOL` shared folder (`%SystemRoot%\SYSVOL\Domain\Poligicies\{GUID}`) on all DCs.
 `SYSVOL` replication is handled by the **[DFS][DFS] Replication Agent** since Windows Server 2008.
 
 A GPO consists of 2 top-level nodes:
@@ -38,7 +34,7 @@ Once a GPO is created it must be **linked** to a **container object** in AD DS f
 GPOs can be linked to Sites, Domains, and OUs.
 If multiple GPOs are linked to the same container, the **link order** must be configured.
 
-There are 2 default GPOs in an AD DS domain, which can be reset using arguments to the [`dcgpofix`][dcgpofix] command.
+There are 2 default GPOs in an AD DS domain, which can be reset using arguments to the `dcgpofix` command.
 - Default Domain Policy, linked to the domain object
 - Default Domain Controllers Policy, linked to the Domain Controllers OU
 

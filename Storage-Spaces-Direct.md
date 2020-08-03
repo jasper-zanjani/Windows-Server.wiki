@@ -12,7 +12,7 @@ Caching is configured automatically, depending on the combination of drives pres
 - **NVME + SSD + HDD**: NVME are write-only for the SSD drives and read/write for HDD drives
 - **SSD + HDD**: SSD drives are read/write cache
 
-Microsoft defined two deployment scenarios for [Storage Spaces Direct (S2D)][S2D]: 
+Microsoft defined two deployment scenarios for Storage Spaces Direct:
 - [**Disaggregated**][disaggregated S2D scenario] which creates two separate clusters, one of which is a [Scale-out File Server][SoFS] dedicated to storage, essentially functioning as a SAN.
 This solution requires the [DCB][DCB] role for traffic management.
 At least two 10Gbps Ethernet adapters are recommended per node, preferably adapters that use RDMA.
