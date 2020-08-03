@@ -16,3 +16,7 @@ To back up a VM without any downtime, **integration services** must be installed
 **Windows Server Backup**
 - **System state** includes boot files, Active Directory files, `SYSVOL` (when run on a DC), the registry, and other data.
 - **System reserved** is a special partition containing Boot Manager and Boot Configuration data.
+
+#### Resources
+- [updateservices](updateservices) PowerShell module
+- [windowsserverbackup](windowsserverbackup) PowerShell module
