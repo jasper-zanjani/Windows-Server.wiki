@@ -1,3 +1,4 @@
+#### WSUS
 **Windows Server Update Services (WSUS)** can be configured from the command-line with [`wsusutil.exe`](README.md#wsusutil)
 
 There are 5 basic WSUS architecture configurations
@@ -9,6 +10,7 @@ There are 5 basic WSUS architecture configurations
 
 When a computer first communicates with a WSUS server, it is added to the All Computers and and Unassigned Computers group automatically, which is created by default.
 
+#### Windows Server Backup
 To back up a VM without any downtime, **integration services** must be installed and enabled, and all disks must be basic disks formatted with **NTFS**.
 
 **Windows Server Backup**
