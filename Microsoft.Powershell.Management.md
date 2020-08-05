@@ -3,6 +3,7 @@ Cmdlet | Description
 [Get-ChildItem](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Get-ChildItem ) | Gets the items and child items in one or more specified locations.
 [Get-Clipboard](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Get-Clipboard ) | Gets the contents of the clipboard. [!NOTE] > On Linux, this cmdlet requires the xclip utility to be in the path.
 [Set-Clipboard](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Set-Clipboard ) | Sets the contents of the clipboard.
+[Add-Computer](https://docs.microsoft.com/en-us/powershell/module/Microsoft.Powershell.Management/Add-Computer ) | Add the local computer to a domain or workgroup.
 [Rename-Computer](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Rename-Computer ) | Renames a computer.
 [Restart-Computer](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Restart-Computer ) | Restarts the operating system on local and remote computers.
 [Stop-Computer](https://docs.microsoft.com/en-us/powershell/module/microsoft.powershell.management/Stop-Computer ) | Stops (shuts down) local and remote computers.

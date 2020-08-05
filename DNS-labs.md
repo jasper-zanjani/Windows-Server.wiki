@@ -101,3 +101,52 @@ Create a secondary DNS zone
 Add-DnsServerSecondaryZone -ComputerNAme PLABDM01 -MasterServers 192.168.0.1 -ZoneName practicelabs.com -ZoneFile practicelabs.com.dns
 ```
 Check DNS logs at text file and event viewer.
+#### Manage DNS zones and resource records
+Convert AD-integrated zone to file-based zone
+```powershell
+Get-DNSServerZone -ZoneName practicelabs.com | ConvertTo-DnsServerPrimaryZone -ZoneFile practicelabs.com.dns
+```
+Manually add an A record
+```powershell
+Add-Content -Path C:\Windows\System32\dns\practicelabs.com.dns -Value "PLABSVR   1200   A  192.168.0.105"
+```
+Re-integrate zone to AD
+```powershell
+ConvertTo-DnsServerPrimaryZone -ZoneName practicelabs.com -ReplicationScope Domain
+```
+Promote a new DC
+```powershell
+# PLABDM01
+Add-WindowsFeature dns,ad-domain-services -IncludeManagementTools
+Install-ADDSDomainController -Domain practicelabs.com
+```
+Create a secondary zone
+```powershell
+# PLABSA01
+Add-WindowsFeature dns -IncludeManagementTools
+Add-DnsServerSecondaryZone -ZoneName practicelabs.com -ZoneFile "practicelabs.com.dns" -MasterServers 192.168.0.1
+```
+Enable zone transfer from master
+```powershell
+# PLABDC01
+Set-DnsServerPrimaryZone -Name practicelabs.com -SecureSecondaries TransferAnyServer
+```
+Manually initiate a zone transfer if needed
+```powershell
+# PLABSA01
+Start-DnsServerZoneTransfer -ZoneName practicelabs.com
+```
+Remove secondary zone
+```powershell
+# PLABSA01
+Remove-DnsServerZone -ZoneName practicelabs.com
+Add-DnsServerStubZone -ZoneName practicelabs.com -ZoneFile practicelabs.com.dns -MasterServers 192.168.0.1
+```
+Create new resource records
+```powershell
+# PLABDC01
+Add-DnsServerResourceRecord -A -Name plabsa05 -IPv4Address 192.168.0.50 -ZoneName practicelabs.com
+Add-DnsServerResourceRecord -CName -Name plabdmsrv01 -ZoneName practicelabs.com -HostNameAlias plabdm01.practicelabs.com
+Add-DnsServerResourceRecord -MX -Name "." -ZoneName practicelabs.com -MailExchange mobilemail.practicelabs.com -Preference 10
+Add-DnsServerResourceRecord -A -Name mobilemail -IPv4Address 192.168.0.21 -ZoneName practicelabs.com
+```
