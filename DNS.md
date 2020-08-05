@@ -13,6 +13,9 @@ Passes DNS zone updates to a writeable DC
 Supports **file-based** primary, secondary, and stub zones but requiring zone replication 
 because there is no integration over AD.
 
+#### Nano Server
+Installing DNS on a running Nano Server image requires running [`Install-NanoServerPackage`](NanoServerPackage) as well as enabling the "DNS-Server-Full-Role" optional feature using `Enable-WindowsOptionalFeature`.
+
 As of early 2017, Nano Server only supported a few roles, including [DNS](DNS), but was only able to do so with some limitations
 - Nano Server can only support file-based DNS and cannot host AD-integrated zones.
 - Nano Server only supports the [Semi-Annual servicing channel](Servicing-Channels) license.

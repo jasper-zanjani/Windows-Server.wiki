@@ -51,7 +51,7 @@ Remove-DnsServerQueryResolutionPolicy -Name Blocklist -Confirm
 #### Configuration
 Configure DNS socket pool
 ```cmd
-" PLABDC01
+::PLABDC01
 dnscmd /info /socketpoolsize
 dnscmd /config /socketpoolsize 3500
 net stop dns
