@@ -68,6 +68,19 @@
 - [ntdsutil.exe](# "Used to transfer FSMO roles between DCs")
 - [wbadmin.exe](wbadmin.exe)
 - [wdsutil.exe](wdsutil.exe.md)
+### Objects
+#### Hashtable
+- [ GetEnumerator() ](Hashtable)
+#### Cluster
+- [ AutoBalancerLevel ](Cluster.AutoBalancerLevel)
+- [ AutoBalancerMode ](Cluster.AutoBalancerMode)
+- [ BlockCacheSize ](Cluster.BlockCacheSize)
+- [ CrossSiteDelay ](Cluster.CrossSite#ClusterCrossSiteDelay)
+- [ CrossSiteThreshold ](Cluster.CrossSite#ClusterCrossSiteThreshold)
+- [ DrainOnShutdown ](Cluster.DrainOnShutdown)
+- [ PreferredSite ](Cluster.PreferredSite "Configure a site to be the preferred site for the cluster")
+#### ClusterNetwork
+- [Metric](ClusterNetwork.md)
 ### Labs
 - [DNS](DNS-labs) 
 - [DHCP](DHCP-labs) 
