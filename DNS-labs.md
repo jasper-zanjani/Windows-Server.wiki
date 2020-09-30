@@ -1,15 +1,35 @@
-#### Configuration
+## Configuration
+Hosts:
+
+| Hostname | IP Address  |
+| :---     | :---        |
+| PLABDC01 | 192.168.0.1 | 
+| PLABDM01 | 192.168.0.2 |
+| PLABSA01 | 192.168.0.4 | 
+
+Steps:
+1. Create a [new domain and forest](#new-ad-forest) on PLABSA01 named "PRACTICEIT.CO.UK".
+2. Configure PLABDC01 to [forward](#foward-new-domain-queries) for the new domain.
+
+#### New AD forest
+Create a [new domain and forest](#new-ad-forest) on PLABSA01 named "PRACTICEIT.CO.UK"
 ```powershell
 # PLABSA01
 Add-WindowsFeature dns, ad-domain-services -IncludeManagementTools
-Install-ADDSForest -DomainName PRACTICEIT.CO.UK -SafeModeAdministratorPassword (ConvertTo-SecureString -Force -AsPlainText 'Passw0rd')
-
+$pw = ConvertTo-SecureString -Force -AsPlainText 'Passw0rd'
+Install-ADDSForest -DomainName PRACTICEIT.CO.UK -SafeModeAdministratorPassword $pw
+```
+#### Forward new domain queries
+Forward DNS queries for the new domain to PLABSA01
+```powershell
 # PLABDC01
-Set-DNSClientServerAddress -InterfaceAlias Ethernet -ServerAddresses ('192.168.0.1','192.168.0.4') # Equivalent to `netsh interface ipv4 add dns Ethernet 192.168.0.4 index=2`
+# Equivalent to `netsh interface ipv4 add dns Ethernet 192.168.0.4 index=2`
+Set-DNSClientServerAddress -InterfaceAlias Ethernet -ServerAddresses ('192.168.0.1','192.168.0.4') 
 Add-DnsServerConditionalForwarderZone -Name 'practiceit.co.uk' -MasterServers '192.168.0.4'
 Test-NetConnection plabsa01.practiceit.co.uk # Confirm name resolution is successful
 Add-DnsServerForwarder -IpAddress '192.168.0.4'
-
+```
+```powershell
 # PLABSA01
 Set-DnsClientServerAddress -InterfaceIndex 13 -ServerAddresses ('127.0.0.1','192.168.0.1') # Equivalent to `netsh interface ipv4 add dns Ethernet 192.168.0.1 index=2`
 Add-DnsServerConditionalForwarderZone -Name 'practicelabs.com' -MasterServers '192.168.0.1'
